@@ -20,6 +20,8 @@ var TOOLS = {};
     F.mode = m => { F.tok++; panel.onclick = null; svg.onpointerdown = svg.onpointermove = svg.onpointerup = null; el.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === m)); modes[m](F, F.tok); };
     el.querySelector('.tmodes').onclick = e => { const b = e.target.closest('[data-m]'); if (b) F.mode(+b.dataset.m); };
     F.live = t => t === F.tok && F.alive();
+    F.fixed = el.dataset.mode != null ? +el.dataset.mode : 0;
+    if (el.dataset.mode != null) el.querySelector('.thead').hidden = true;
     return F;
   }
 
@@ -82,7 +84,7 @@ var TOOLS = {};
         q();
       };
       const dragOn = fn => { let on = false; F.svg.onpointerdown = e => { on = true; F.svg.setPointerCapture(e.pointerId); move(e); }; const move = e => { if (!on) return; const v = Math.max(-10, Math.min(10, Math.round(iX(svgPt(F.svg, e)[0])))); fn(v); }; F.svg.onpointermove = move; F.svg.onpointerup = () => { on = false; }; };
-      F = frame(el, '數線加減', '0 0 1000 380', [(F, t) => { F.svg.onpointerdown = null; lesson(F, t); }, play, practice]); F.mode(0);
+      F = frame(el, '數線加減', '0 0 1000 380', [(F, t) => { F.svg.onpointerdown = null; lesson(F, t); }, play, practice]); F.mode(F.fixed);
     }
   }];
 
@@ -130,7 +132,7 @@ var TOOLS = {};
           F.panel.querySelector('#pn').onclick = q; };
         q();
       };
-      F = frame(el, '配方法拼圖', '0 0 1000 520', [lesson, play, practice]); F.mode(0);
+      F = frame(el, '配方法拼圖', '0 0 1000 520', [lesson, play, practice]); F.mode(F.fixed);
     }
   }];
 
@@ -215,7 +217,7 @@ var TOOLS = {};
         };
         q();
       };
-      F = frame(el, '三心', '0 0 1000 600', [lesson, play, practice]); F.mode(0);
+      F = frame(el, '三心', '0 0 1000 600', [lesson, play, practice]); F.mode(F.fixed);
     }
   }];
 
@@ -272,7 +274,7 @@ var TOOLS = {};
           F.panel.querySelector('#pn').onclick = q; };
         q();
       };
-      F = frame(el, '二次函數', '0 0 1000 560', [lesson, play, practice]); F.mode(0);
+      F = frame(el, '二次函數', '0 0 1000 560', [lesson, play, practice]); F.mode(F.fixed);
     }
   }];
 })();
