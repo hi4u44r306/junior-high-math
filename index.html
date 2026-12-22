@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中數學上課重點</title>
+<meta name="claude:search" content="國中數學（國一到國三）上課投影用的重點網站，依 108 課綱單元分頁。每個單元有重點、專有名詞、為什麼（原理）、常錯點，以及按上一步、下一步逐步畫出的大字圖解。可當補習班或課堂的電子白板講義使用。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--z:1;
+--bg:light-dark(#ffffff,#111418);--ink:light-dark(#15202b,#e9eef3);--mute:light-dark(#5b6876,#9aa7b4);
+--band:light-dark(#1d5fd6,#173d85);--soft:light-dark(#eef3fc,#1a2230);--line:light-dark(#d5deea,#2b3646);
+--r:light-dark(#d6336c,#ff6b9a);--b:light-dark(#1c6fd6,#5ca8ff);--g:light-dark(#2b8a3e,#5fd07a);--o:light-dark(#e8590c,#ff9a4d);--y:light-dark(#b38600,#ffd43b);--p:light-dark(#7048e8,#b197fc);
+--rf:light-dark(#fde2ea,#4a1f2e);--bf:light-dark(#dbe8fb,#1c3353);--gf:light-dark(#d9f2de,#1d3b25);--of:light-dark(#ffe6d5,#4a2c18);--yf:light-dark(#fff3c4,#463b12);--pf:light-dark(#ebe4ff,#2e2550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(18px * var(--z));scroll-padding-top:8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 16px 0}
+.in{max-width:1180px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:0;font-weight:900;flex:1 1 auto}
+.zoom{display:flex;gap:6px;align-items:center;font-size:15px}
+.zoom button{font:inherit;font-weight:700;min-width:44px;min-height:44px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+#grades{display:flex;gap:4px;margin-top:14px}
+#grades button{font:inherit;font-size:1.15rem;font-weight:900;min-height:50px;padding:0 26px;border:0;border-radius:12px 12px 0 0;background:transparent;color:#fff;cursor:pointer;opacity:.85}
+#grades button[aria-current=true]{background:var(--bg);color:var(--band);opacity:1}
+#units{max-width:1180px;margin:0 auto;padding:14px 16px 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#units .sem{font-weight:900;color:var(--mute);font-size:.85rem;margin-inline:6px 2px}
+#units button{font:inherit;font-size:.95rem;font-weight:700;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#units button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:8px 16px 40px}
+.uh{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;border-bottom:3px solid var(--ink);padding:10px 0 10px}
+.uh h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;margin:0;font-weight:900}
+.uh span{font-weight:700;color:var(--band);font-size:1.05rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.tabs button{font:inherit;font-size:1.1rem;font-weight:900;min-height:50px;padding:0 20px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--band);color:#fff}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.key{margin:0;padding:0;list-style:none;counter-reset:k;display:grid;gap:12px}
+.key li{counter-increment:k;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;font-size:1.35rem;line-height:1.55;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.key li::before{content:counter(k);font-weight:900;color:var(--band);font-size:1.4rem}
+.f{font-weight:700;color:var(--r);white-space:nowrap}
+b,.em{color:var(--r)}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin:0}
+.terms div{border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.terms dt{font-size:1.45rem;font-weight:900;color:var(--band);margin-bottom:4px}
+.terms dd{margin:0;font-size:1.2rem}
+.why{display:grid;gap:12px}
+.why details{border:2px solid var(--line);border-radius:12px;padding:0 16px}
+.why summary{font-size:1.35rem;font-weight:900;padding:14px 0;cursor:pointer;list-style-position:outside}
+.why details[open] summary{border-bottom:2px dashed var(--line)}
+.why details div{font-size:1.25rem;padding:12px 0 16px}
+.bar{display:flex;gap:8px;margin-bottom:12px}
+.bar button,.ctl button{font:inherit;font-size:1.05rem;font-weight:700;min-height:48px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.traps{display:grid;gap:14px}
+.trap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.trap p{margin:0;padding:12px 16px;font-size:1.25rem;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px}
+.trap p::before{font-weight:900;font-size:1.05rem;border-radius:8px;text-align:center;height:1.9em;line-height:1.9em;color:#fff}
+.trap .x{background:var(--rf)}.trap .x::before{content:"錯";background:var(--r)}
+.trap .o{background:var(--gf)}.trap .o::before{content:"對";background:var(--g)}
+.fsel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fsel button{font:inherit;font-size:1rem;font-weight:700;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.fsel button[aria-current=true]{border-color:var(--band);background:var(--bf);color:var(--ink)}
+figure{margin:0;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:8px}
+svg.fig{width:100%;height:auto;display:block;max-height:max(300px,calc(100vh - 270px))}
+.cap{font-size:clamp(19px,calc(1.3rem),40px);line-height:1.55;margin:14px 2px;min-height:3.2em;font-weight:500}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctl .nx{background:var(--band);color:#fff;border-color:var(--band)}
+.ctl button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;margin-inline-start:auto}
+.dots i{width:13px;height:13px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--band)}
+.hint{color:var(--mute);font-size:.9rem;margin-top:10px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:2px solid var(--line)}
+.pager button{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.note{margin-top:18px;background:var(--yf);border-radius:12px;padding:12px 16px;font-size:1.1rem}
+
+.cnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cnav button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cnav button b{color:var(--band);margin-inline-end:4px}
+.cnav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cnav button[aria-current=true] b{color:var(--y)}
+.stage{border-radius:20px;padding:22px clamp(16px,3vw,36px) 26px;border:3px solid var(--line);min-height:52vh}
+.st-hook{background:var(--yf);border-color:var(--y)}.st-quick,.st-end{background:var(--bf);border-color:var(--b)}.st-bug{background:var(--rf);border-color:var(--r)}
+.sk{display:inline-block;font-weight:900;font-size:1.1rem;color:#fff;background:var(--ink);border-radius:10px;padding:4px 14px;margin-bottom:10px}
+.st-hook .sk{background:var(--o)}.st-quick .sk,.st-end .sk{background:var(--b)}.st-bug .sk{background:var(--r)}
+.bigq{font-size:clamp(24px,calc(1.7rem),52px);font-weight:900;line-height:1.4;margin:6px 0 4px}
+.hugeq{font-size:clamp(34px,calc(3rem),90px);font-weight:900;line-height:1.25;margin:10px 0 18px;text-align:center}
+.vote,.cnt{color:var(--mute);font-weight:700;margin:4px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.opt{font:inherit;font-size:clamp(22px,calc(1.5rem),44px);font-weight:900;min-height:80px;border-radius:16px;border:3px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:14px;padding:10px 18px;text-align:start}
+.opt span{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:.8em}
+.opt.right,.ln.right{background:var(--gf);border-color:var(--g)}.opt.right span{background:var(--g)}
+.opt.wrong{background:var(--rf);border-color:var(--r);animation:shake .4s}.opt.wrong span{background:var(--r)}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.go,.go2{font:inherit;font-size:1.1rem;font-weight:900;min-height:52px;padding:0 24px;border-radius:12px;border:0;cursor:pointer}
+.go{background:var(--ink);color:var(--bg)}.go2{background:var(--bg);color:var(--ink);border:2px solid var(--ink)}
+.ex{margin-top:16px;background:var(--bg);border-radius:14px;padding:14px 18px;font-size:clamp(20px,calc(1.35rem),40px);border-inline-start:8px solid var(--g)}
+.ans{margin-top:16px;text-align:center;font-size:clamp(34px,calc(3rem),90px);font-weight:900;color:var(--g)}
+.tbar{height:16px;border-radius:8px;background:var(--bg);overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--o);transform-origin:left}
+@keyframes tick{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.tup{color:var(--r);font-weight:900;font-size:1.4rem;text-align:center;margin:8px 0 0}
+.work{display:grid;gap:8px;max-width:760px}
+.ln{font:inherit;font-size:clamp(24px,calc(1.7rem),52px);font-weight:700;text-align:start;padding:8px 18px;border-radius:12px;border:3px solid transparent;background:var(--bg);color:var(--ink);cursor:pointer}
+.ln.ok{opacity:.45}.ln.right{border-color:var(--r);background:var(--bg);box-shadow:0 0 0 4px var(--rf) inset}
+.cctl{margin-top:16px}
+@media(prefers-reduced-motion:reduce){.opt.wrong{animation:none}}
+/* svg */
+.k{stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.t{fill:var(--ink);font-family:"Noto Sans TC",sans-serif;font-weight:700}
+.tm{fill:var(--mute)}
+.sr{stroke:var(--r)}.sb{stroke:var(--b)}.sg{stroke:var(--g)}.so{stroke:var(--o)}.sy{stroke:var(--y)}.sp{stroke:var(--p)}.sm{stroke:var(--mute)}
+.fr{fill:var(--r)}.fb{fill:var(--b)}.fg{fill:var(--g)}.fo{fill:var(--o)}.fy{fill:var(--y)}.fp{fill:var(--p)}.fk{fill:var(--ink)}
+.pr{fill:var(--rf)}.pb{fill:var(--bf)}.pg{fill:var(--gf)}.po{fill:var(--of)}.py{fill:var(--yf)}.pp{fill:var(--pf)}.ps{fill:var(--soft)}
+.w5{stroke-width:6}.w2{stroke-width:2}.w1{stroke-width:1}
+.d{stroke-dasharray:10 8}
+.nf{fill:none}
+.hol{fill:var(--bg)}
+g.new{animation:fade .5s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){g.new{animation:none}}
+@media(max-width:600px){#grades button{padding:0 16px}.key li,.trap p{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="top">
+<h1>國中數學 上課重點</h1>
+<div class="zoom">字體 <button id="zm" aria-label="字變小">A−</button><button id="zp" aria-label="字變大">A+</button><button id="fs" style="padding:0 12px">全螢幕</button></div>
+</div>
+<nav id="grades">
+<button data-g="7">國一</button><button data-g="8">國二</button><button data-g="9">國三</button>
+</nav>
+</div></header>
+<div id="units"></div>
+<main id="main"><p>載入中…</p></main>
+<script src="lib.js"></script>
+<script src="g7.js"></script>
+<script src="g8.js"></script>
+<script src="g9.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
