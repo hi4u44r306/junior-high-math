@@ -14,6 +14,7 @@
   function build(x) {
     const s = [], tag = `${GN[x.g]}${x.sem} · 第 ${x.n} 單元`;
     s.push({ n: 1, h: () => `<p class="lab">${tag}</p><p class="huge">${x.t}</p>` });
+    (TOOLS[x.id] || []).forEach(t => s.push({ n: 1, tool: t, h: () => `<div class="tw"></div>` }));
     const cls = x.cls || [];
     cls.filter(c => c.k === 'hook').forEach(c => s.push({ n: 2, k: c, h: k => `<p class="lab">猜猜看</p><p class="big">${c.q}</p><ul class="opts">${c.opts.map((o, j) => `<li data-o="${j}" class="${k && j === c.a ? 'right' : ''}"><span>${LET[j]}</span>${o}</li>`).join('')}</ul><p class="mid ${k ? '' : 'hide'}">${c.ex}</p>` }));
     x.figs.forEach(f => s.push({ n: f.caps.length, fig: f, h: k => `<svg class="fig" viewBox="${f.vb || '0 0 900 520'}" role="img" aria-label="${f.t}">${f.L.map(l => `<g data-s="${l.s}" data-e="${l.e}">${l.svg}</g>`).join('')}</svg><p class="cap">${f.caps[k]}</p>` }));
@@ -36,7 +37,8 @@
       else $('s').querySelector('.cap').innerHTML = sl.fig.caps[sub];
       const st = sub + 1;
       $('s').querySelectorAll('svg > g').forEach(g => { const a = +g.dataset.s, e = +g.dataset.e, on = a <= st && st <= e; g.style.display = on ? '' : 'none'; g.classList.toggle('new', on && a === st); });
-    } else $('s').innerHTML = sl.h(sub);
+    } else if (sl.tool) { if (anim || !$('s').querySelector('.tool')) { $('s').innerHTML = sl.h(sub); sl.tool.init($('s').querySelector('.tw')); } }
+    else $('s').innerHTML = sl.h(sub);
     $('pg').textContent = `${i + 1} / ${S.length}`;
     $('pv').disabled = i === 0 && sub === 0;
   }
@@ -78,6 +80,7 @@
   };
   document.addEventListener('keydown', e => {
     if (!$('ov').hidden) { if (e.key === 'Escape') $('ov').hidden = true; return; }
+    if (e.target.closest && e.target.closest('.tool, input')) return;
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { next(); e.preventDefault(); }
     if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { prev(); e.preventDefault(); }
     if (e.key === 'm' || e.key === 'M') menu();
